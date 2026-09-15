@@ -15,12 +15,12 @@ rec {
       inherit sha256;
     };
 
-  # nixos-26.05 from 2026-08-18:
+  # nixos-26.05 from 2026-09-08:
   nixpkgs = pinTarballGithub {
-    version = "c69ae8fb";
+    version = "93108a5";
     owner = "NixOS";
     name = "nixpkgs";
-    sha256 = "154hjpb1kxgjarn7p9xpprrf2isbswdd2ipnkk2dfsl42zzxa2cn";
+    sha256 = "0q22ih0iwgcalv84zn9790kwa84kslslaap864mpb4d7nb8h5ni7";
   };
   pkgs = (import nixpkgs {});
 
