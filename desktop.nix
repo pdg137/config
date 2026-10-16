@@ -29,7 +29,7 @@ import ./home.nix {
     pkgs.noto-fonts-color-emoji
     pkgs.source-code-pro
     pkgs.font-manager
-    pkgs.xorg.xeyes
+    pkgs.xeyes
     pkgs.pterm
   ];
 

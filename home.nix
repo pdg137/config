@@ -1,10 +1,25 @@
 { config, pkgs, extra-packages ? [],
   extra-files ? {},
   emacs ? pkgs.emacs, enable_fontconfig ? false }:
-
-with {
+with rec {
   # Link some dotfiles to allow editing in place.
   link = config.lib.file.mkOutOfStoreSymlink;
+
+  pinTarballGithub = { version, name, owner, sha256 }:
+    fetchTarball {
+      name = "${name}-${version}";
+      url = "https://github.com/${owner}/${name}/archive/${version}.tar.gz";
+      inherit sha256;
+    };
+
+  # master from 2026-10-15:
+  nixpkgs-master = pinTarballGithub {
+    version = "f1e2193";
+    owner = "NixOS";
+    name = "nixpkgs";
+    sha256 = "15vj7i2n0gyqxqvnci9l7x6n7kldqd9cfg7xamblfppnghihvffb";
+  };
+  pkgs-master = (import nixpkgs-master {});
 };
 
 {
@@ -22,6 +37,7 @@ with {
     pkgs.ispell
     pkgs.nix
     pkgs.oath-toolkit
+    pkgs-master.codex
     ((import ./packages/config-version.nix) pkgs)
     ((import ./my-scripts.nix) pkgs)
     (emacs.pkgs.withPackages (epkgs: with epkgs; [
