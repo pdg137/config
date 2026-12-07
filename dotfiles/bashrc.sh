@@ -66,6 +66,15 @@ if [ ! "$SSH_AUTH_SOCK" ] || [ $agent_run_state = 2 ]; then
 fi
 unset env
 
+#TODO: combine this for WSL
+export SSH_AUTH_SOCK=$HOME/.ssh/agent.sock
+
+# Check if socat is already running for this socket; if not, start it
+if ! ss -a | grep -q "$SSH_AUTH_SOCK"; then
+    rm -f "$SSH_AUTH_SOCK"
+    (setsid socat UNIX-LISTEN:"$SSH_AUTH_SOCK",fork EXEC:"npiperelay.exe -ei -s //./pipe/openssh-ssh-agent",nofork &) >/dev/null 2>&1
+fi
+
 export EDITOR="emacsclient -c"
 export GIT_MERGE_AUTOEDIT=no
 export MICRO_TRUECOLOR=1
